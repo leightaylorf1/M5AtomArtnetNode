@@ -1,0 +1,11 @@
+{
+  "name": "all-blue-170px",
+  "description": "Sets all 170 pixels in a single universe to low blue",
+  "universe": 1,
+  "channels": 512,
+  "pattern": {
+    "pixelCount": 170,
+    "rgb": [0, 0, 64]
+  },
+  "notes": "Useful for visual baseline and mapping confirmation"
+}

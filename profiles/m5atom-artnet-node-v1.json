@@ -1,0 +1,78 @@
+{
+  "profileVersion": "2.0.0",
+  "fixtureType": "M5Atom-Artnet-Node",
+  "manufacturer": "Custom",
+  "model": "M5 Atom Lite",
+  "protocol": "Art-Net",
+  "firmware": "M5AtomLite_LEDStrip_Fixture v1",
+  "network": {
+    "universe": 1,
+    "supportsRdm": false
+  },
+  "pixel": {
+    "chipset": "WS2812B",
+    "colorOrderOptions": ["RGB", "GRB"],
+    "defaultColorOrder": "GRB",
+    "colorOrderDetection": "Hold button on boot for GRB; release for RGB"
+  },
+  "segments": [
+    {
+      "name": "button",
+      "gpio": 27,
+      "pixelCount": 25,
+      "bufferStart": 0,
+      "dmxMapped": false,
+      "notes": "Reserved for device state: Purple=scanning, Blue=connecting, Green=connected, Red=failed"
+    },
+    {
+      "name": "outputOne",
+      "gpio": 26,
+      "cable": "white Grove",
+      "pixelCount": 720,
+      "bufferStart": 25,
+      "dmxMapped": false,
+      "notes": "Effect-driven by control channels; shares pattern with outputTwo"
+    },
+    {
+      "name": "outputTwo",
+      "gpio": 32,
+      "cable": "yellow Grove",
+      "pixelCount": 720,
+      "bufferStart": 745,
+      "dmxMapped": false,
+      "notes": "Effect-driven by control channels; shares pattern with outputOne"
+    }
+  ],
+  "modes": [
+    {
+      "name": "ControlChannel",
+      "description": "10-channel control map relative to a configurable DMX start address. Both outputs render the same generated effect.",
+      "universes": 1,
+      "channelCount": 10,
+      "dmxStartAddress": {
+        "default": 1,
+        "validRange": [1, 503],
+        "notes": "1-based. Window must fit within 512 channels (startAddress + 9 <= 512)."
+      },
+      "channels": [
+        { "offset": 0, "name": "Primary Red",    "range": "0-255" },
+        { "offset": 1, "name": "Primary Green",  "range": "0-255" },
+        { "offset": 2, "name": "Primary Blue",   "range": "0-255" },
+        { "offset": 3, "name": "Tertiary Red",   "range": "0-255", "notes": "Accent colour used by Gradient pattern" },
+        { "offset": 4, "name": "Tertiary Green", "range": "0-255" },
+        { "offset": 5, "name": "Tertiary Blue",  "range": "0-255" },
+        { "offset": 6, "name": "Master Fader",   "range": "0-255", "notes": "0 = output off" },
+        { "offset": 7, "name": "Pattern Select", "range": "0-3",   "notes": "0=Solid, 1=Pulse, 2=Chase, 3=Gradient" },
+        { "offset": 8, "name": "Speed",          "range": "0-255", "notes": "0=~250ms per tick, 255=~1ms per tick" },
+        { "offset": 9, "name": "Intensity",      "range": "0-255", "notes": "Multiplied with Master for combined brightness" }
+      ],
+      "patterns": [
+        { "id": 0, "name": "Solid",    "description": "Fill with primary colour scaled by master × intensity" },
+        { "id": 1, "name": "Pulse",    "description": "Sinusoidal brightness oscillation on primary colour" },
+        { "id": 2, "name": "Chase",    "description": "Single lit pixel travelling through the strip" },
+        { "id": 3, "name": "Gradient", "description": "Linear blend from primary to tertiary across each output" }
+      ],
+      "failBehavior": "Output goes dark (master=0) if start-address window extends beyond frame length or universe boundary"
+    }
+  ]
+}

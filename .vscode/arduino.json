@@ -1,0 +1,9 @@
+{
+    "sketch": "M5_AtomM_Monitor_Fixture_v120.ino",
+    "port": "COM3",
+    "fqbn": "esp32:esp32:m5stack-atom",
+    "configuration": "FlashFreq=80,UploadSpeed=921600,DebugLevel=none",
+    "programmer": "esptool",
+    "serialMonitorBaudRate": 115200,
+    "output": "build"
+}

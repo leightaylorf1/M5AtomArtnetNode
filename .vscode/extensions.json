@@ -1,0 +1,6 @@
+{
+    "recommendations": [
+        "vsciot-vscode.vscode-arduino",
+        "marus25.cortex-debug"
+    ]
+}
